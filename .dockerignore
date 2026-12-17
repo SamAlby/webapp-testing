@@ -1,0 +1,10 @@
+.git
+.next
+node_modules
+coverage
+playwright-report
+test-results
+src/generated/prisma
+.env
+.env.*
+!.env.example

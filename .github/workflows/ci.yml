@@ -1,0 +1,23 @@
+name: Docker tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Build the app image and run container tests
+        run: docker compose --profile test run --build --rm e2e
+
+      - name: Stop the Compose stack
+        if: always()
+        run: docker compose down
